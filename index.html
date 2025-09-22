@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Site Preparation Tool</title>
+  <style>
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0b0f12;color:#e2e8f0}
+    header{padding:20px;background:#111827;color:#10b981;text-align:center}
+    main{max-width:900px;margin:20px auto;padding:0 20px}
+    select{width:100%;padding:10px;margin:20px 0;border-radius:8px;border:1px solid #10b981;background:#111827;color:#e2e8f0}
+    .card{background:#1f2937;padding:20px;border-radius:10px;border:1px solid #10b981}
+    .section{margin-bottom:15px}
+    .section h2{color:#10b981;font-size:18px;margin:0 0 6px}
+    footer{text-align:center;color:#6b7280;font-size:12px;padding:20px}
+  </style>
+</head>
+<body>
+  <header><h1>Lab Equipment Site Preparation Tool</h1></header>
+  <main>
+    <select id="machineSelect"></select>
+    <div id="card" class="card"></div>
+  </main>
+  <footer>Healthcare Maintenance • Dark Mode</footer>
+
+  <script>
+    const data=[
+      {
+        machine:"3730/3730xl DNA Analyzer",
+        spacePacked:"Crated: 130 cm (W) × 88 cm (D) × 117 cm (H), 230 kg",
+        spaceUnpacked:"Uncrated: 100 cm (W) × 65 cm (D) × 90 cm (H), 186 kg; With clearances: 150 cm (W) × 97 cm (D) × 105 cm (H)",
+        tools:"Computer system, monitor, keyboard; Chemistry Installation Kit, Capillary Array Installation Kit, accessories",
+        environment:"Power: Universal voltage kit; Temp: 15–30 °C; Humidity: 20–80% RH"
+      },
+      {
+        machine:"7300/7500 Real Time PCR System",
+        spacePacked:"Instrument shipped in crates (no full crate dims found)",
+        spaceUnpacked:"Instrument: 34 cm (W) × 45 cm (D) × 49 cm (H); Weight 29–34 kg; Required clearances: sides 15.2 cm, rear 15.2 cm, top 30.5 cm",
+        tools:"Computer system (laptop/desktop), monitor, keyboard; 12V 75W halogen lamp",
+        environment:"Power: 100–240 VAC, 50/60 Hz, 950 W; Temp: 10–35 °C; Humidity: 20–80% RH"
+      },
+      {
+        machine:"QuantStudio Absolute Q Digital PCR System",
+        spacePacked:"Crated: 79 cm (H) × 86 cm (D) × 86.4 cm (W), 63.5 kg",
+        spaceUnpacked:"Instrument: 54 cm (H) × 85 cm (D) × 60 cm (W), 60 kg; Clearances: Top 45.7 cm, Front 25.4 cm, Sides 15.2 cm, Back 15.2 cm",
+        tools:"Dell tower, Dell monitor, installation kit, UPS (2.5 kVA), surge protector, starter kit",
+        environment:"Power: 100–240 VAC, 50/60 Hz, 12–8.5 A; Temp: 15–30 °C; Humidity: 0–80% RH; Altitude ≤2000 m"
+      },
+      {
+        machine:"SeqStudio Genetic Analyzer",
+        spacePacked:"Crated: 76.2 cm (H) × 83.8 cm (D) × 66.0 cm (W), 66.7 kg",
+        spaceUnpacked:"Instrument: 44.2 cm (H) × 49.5 cm (D) × 64.8 cm (W), 45.4 kg; Clearances: Top 30.5 cm, Front 30.5 cm, Left 10 cm, Right 20 cm, Back 10 cm",
+        tools:"Safety glasses, lab coats, gloves; mobile bench; mini vortexer, centrifuge, freezer (–20 °C), refrigerator (4 °C); pipettors & tips; starter kit with cartridge, ICP, buffers, standards, formamide, plates, septa, trays",
+        environment:"Power: 100–240 VAC ±10%, 50–60 Hz, 400 W, 10 A circuit; Temp: 15–30 °C; Humidity: 20–80% RH non-condensing; Altitude ≤2000 m; Indoor use, away from vibration/vents/sunlight"
+      }
+    ];
+
+    const select=document.getElementById("machineSelect");
+    const card=document.getElementById("card");
+
+    data.forEach(d=>{
+      const opt=document.createElement("option");
+      opt.value=d.machine; opt.textContent=d.machine;
+      select.appendChild(opt);
+    });
+
+    function render(name){
+      const m=data.find(x=>x.machine===name);
+      card.innerHTML=`
+        <div class='section'><h2>Machine</h2><p>${m.machine}</p></div>
+        <div class='section'><h2>Space (Packed)</h2><p>${m.spacePacked}</p></div>
+        <div class='section'><h2>Space (Unpacked)</h2><p>${m.spaceUnpacked}</p></div>
+        <div class='section'><h2>Tools and Kits Required</h2><p>${m.tools}</p></div>
+        <div class='section'><h2>Environment</h2><p>${m.environment}</p></div>
+      `;
+    }
+    select.addEventListener('change',e=>render(e.target.value));
+    render(data[0].machine);
+  </script>
+</body>
+</html>
